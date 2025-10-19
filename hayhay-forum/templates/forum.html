@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <meta charset="UTF-8">
+    <title>hayhay</title>
+    <style>
+        /* Basic body setup */
+        body {
+            background-color: black;
+            color: #39FF14; /* neon green */
+            font-family: 'IBM Plex Mono', monospace;
+            margin: 0;
+            padding: 0;
+            letter-spacing: 1px;
+            animation: flicker 0.15s infinite;
+            overflow-x: hidden;
+        }
+
+        /* CRT container glow */
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            border: 3px solid #39FF14;
+            box-shadow: 0 0 10px #39FF14, 0 0 20px #39FF14, 0 0 30px #39FF14;
+        }
+
+        /* Headings glow */
+        h1, h2, button {
+            text-align: center;
+            text-shadow: 0 0 2px #39FF14,
+                         0 0 5px #39FF14,
+                         0 0 10px #39FF14;
+        }
+
+        /* Form styling */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+           /* Scanline overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background-image: linear-gradient(rgba(0,0,0,0.1) 50%, rgba(0,0,0,0) 50%);
+            background-size: 100% 2px;
+            z-index: 9999;
+        }
+        input, textarea {
+            background-color: black;
+            color: #39FF14;
+            border: 2px solid #39FF14;
+            padding: 10px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 14px;
+            width: 98%;
+            text-shadow: 0 0 2px #39FF14, 0 0 5px #39FF14;
+        }
+
+        /* Buttons with CRT glow */
+        button {
+            background-color: black;
+            color: #39FF14;
+            border: none;
+            padding: 10px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-weight: bold;
+            cursor: pointer;
+
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            background-color: #39FF14;
+            color: black;
+            box-shadow: 0 0 15px #39FF14, 0 0 30px #39FF14;
+        }
+
+        /* Comments styling */
+        .comment {
+            border-bottom: 1px solid #39FF14;
+            padding: 5px 0;
+            text-shadow: 0 0 2px #39FF14, 0 0 5px #39FF14;
+        }
+
+        .comment-name {
+            font-weight: bold;
+        }
+
+
+        #koishi {
+            text-shadow: 0 0 2px #39FF14, 0 0 5px #39FF14;
+            text-align: center;
+            animation: flicker 0.15s infinite;
+
+
+
+        }
+
+        /* Flicker animation */
+        @keyframes flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+            20%, 22%, 24%, 55% { opacity: 0.85; }
+        }
+        .timestamp {
+            display: block;
+            font-size: 0.8em;
+            text-align: center;
+            color: #39FF14;
+            opacity: 0.7;
+            margin-left: 500px;
+            text-shadow: 0 0 2px #39FF14, 0 0 5px #39FF14;
+            animation: flicker 0.15s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>hayhay forum</h1>
+        <h6 id="koishi">⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⠛⠛⠉⠉⠙⢿⣟⠛⠛⠋⠉⠉⠉⠀⠀⠉⠉⣀⡾⠀⠀⠀⠀⠀⠀⠉⠉⠉⠉⠉⠉⠛⠛⢻⡿⠿⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⡟⢯⣴⣶⡖⠶⣄⡀⢻⡖⠲⠤⠤⢤⣤⣀⣀⣠⣞⣋⣇⣀⡄⠀⠀⠀⠀⠀⠀⠀⠀⣀⠀⠀⣰⠯⣆⠀⠀⠀⠀⠈⠉⠙⠛⠿⢿⣿⣿⣿⣿
+⣿⠃⣿⣿⡟⠀⠀⢹⡁⣜⣇⠀⠀⠀⠀⠀⣠⠞⠁⠀⠘⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠉⣽⠓⠒⠚⢶⡶⠤⠤⢤⣤⣀⣀⣀⠀⠈⠙⠛⠿
+⣿⠀⣿⠏⠀⠀⠀⢸⠇⣸⡏⠀⠀⣀⡤⠾⠓⠲⠦⣄⡀⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⣧⠶⠒⠛⠛⠛⠓⢦⣄⠀⠀⠀⠉⠉⠙⠛⠒⠲
+⣿⣤⣽⠷⠀⠀⠀⣾⢀⡿⠁⣠⠞⠉⠀⠀⠀⠀⠀⠈⠙⢿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⡏⠀⠀⠀⠀⠀⠀⠀⠀⠈⠳⣄⠀⠀⠀⠀⠀⠀⠀
+⡏⡽⠁⠀⣀⣠⣾⣷⠟⠁⡼⠃⠀⠀⢀⣤⠶⠦⣤⡀⠀⠸⡇⠀⠀⠀⠀⠀⠀⠀⠀⡈⣼⠀⠀⣠⡴⠶⣶⢦⡀⠀⠀⠀⠘⢷⠀⠀⠀⠀⠀⠀
+⡇⡇⠀⣿⠉⣿⠛⠁⠀⡼⠁⠀⠀⣴⠟⠁⠀⠉⠂⠝⣦⠀⣧⠀⠀⠀⠀⠀⠀⠀⠀⢱⡇⢠⡞⠁⠑⠀⠁⠓⠙⢦⠀⠀⠀⠘⣧⠀⠀⠀⠀⠀
+⣿⠁⠀⢿⠇⣽⡄⠀⢰⡇⠀⠀⢰⡏⠀⢸⣿⣿⡆⠀⢸⡆⢹⡄⠀⠀⠀⠀⠀⠀⠀⣼⠁⣾⠀⠀⢠⣶⣦⠀⠀⠘⣇⠀⠀⠀⢸⡄⠀⠀⠀⠀
+⣿⠀⠀⠘⢛⣛⠁⠀⣾⠀⠀⠀⠸⣇⠀⠈⠛⠋⠀⠀⢸⠇⠀⢿⠀⠀⠀⠀⠀⠀⠀⡏⠀⢿⠀⠀⠸⠿⠿⠃⠀⠀⣿⠀⠀⠀⠈⡇⠀⠀⠀⠀
+⣿⠀⠀⣾⠋⢽⡆⠀⢻⡄⠀⠀⠀⠙⠷⣤⣀⣠⣄⡴⠏⠀⠀⠘⣇⠀⠀⠀⠀⠀⠀⡇⠀⠘⢷⣀⠀⠀⡀⠀⠠⣼⠇⠀⠀⠀⢀⡇⠀⠀⠀⠀
+⣿⡄⠀⠙⠛⠛⠁⠀⠀⠻⣄⠀⠀⠀⠀⠀⠉⠉⠀⠀⠀⠀⠀⠀⠘⣆⠀⠀⠀⠀⠀⣇⠀⠀⠀⠉⠙⠒⠶⠖⠛⠁⠀⠀⠀⢀⡾⠁⠀⠀⠀⠀
+⡏⡇⠀⠀⠀⠀⠀⠀⠀⠀⠈⠛⢶⠦⠤⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣧⠀⠀⠀⠀⢿⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣤⠶⠋⠀⠀⠀⠀⠀⠀
+⣧⢧⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣾⣀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢷⡄⠀⠀⢹⡇⠀⠀⠀⠀⠀⠀⠀⠀⢀⡟⠁⠀⠀⠀⠀⠀⠀⠀⠀
+⡇⢻⢧⡀⠀⠀⠀⠀⠀⠀⠛⠯⢤⡤⠤⠯⠽⠷⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⣆⠀⠀⢿⡀⠀⠀⠀⠀⢠⣤⠤⠼⠧⠤⠤⠤⣤⡀⠀⠀⠀⠀
+⡇⠀⠹⣳⡄⠀⠀⠀⣀⠀⠀⠀⠀⠙⠲⣤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢷⣄⠘⣧⠀⠀⠀⠀⠀⠉⢻⡖⠚⠒⢒⡖⠛⠁⠀⠀⠀⠀
+⡇⠀⠀⠙⡽⣆⠀⠀⣿⠀⠀⠀⣀⠀⠀⠀⠉⠛⠲⢦⣄⣀⠀⣤⣤⣤⣤⣤⣀⣀⠀⠉⠳⣜⣆⠀⠀⠀⠀⢀⡾⠀⠀⢀⡾⠁⠀⠀⠀⠀⠀⠀
+⡇⠀⠀⠀⠈⢺⢧⡀⢹⡄⠀⠀⣿⡀⠀⠀⠀⠀⠀⠀⠀⠩⠙⠓⣿⣯⡍⠛⠛⠛⣻⣤⣄⡨⠿⠷⠶⠖⣻⠟⠁⢀⣠⡾⠃⠀⠀⠀⠀⠀⠀⠀
+⡇⠀⠀⠀⠀⠀⠑⢝⢶⣷⠀⠐⣘⣧⠀⠀⠀⠀⠀⠀⣠⠶⠒⡯⣍⡘⣆⢀⣠⠞⠁⠙⠲⣄⡀⠀⣠⣞⣯⠶⠞⣻⠟⠁⠀⠀⠀⠀⠀⠀⠀⠀
+⡇⠀⠀⠀⠀⠀⠀⣌⣯⣤⠶⣚⡭⢌⡳⣄⣀⠀⣦⣄⡏⠀⠀⠀⠀⢩⣿⣯⠤⠤⠬⠤⣬⣤⣽⣷⣍⠁⠀⣠⡾⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</h6>
+        <form method="POST">
+            <input type="text" name="name" placeholder="Your Name">
+            <textarea name="comment" placeholder="Your Comment" rows="4"></textarea>
+            <button type="submit">Post Comment</button>
+        </form>
+
+
+        <h2>Comments</h2>
+        {% for c in comments %}
+            <div class="comment">
+                <div class="comment-name">{{ c.name }}:</div>
+                <div class="comment-text">{{ c.comment }}</div>
+                <div class="comment-timestamp">{{ c.timestamp }}</div>
+            </div>
+        {% else %}
+            <p>No comments yet. Be the first to post!</p>
+        {% endfor %}
+    </div>
+</body>
+</html>
